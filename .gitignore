@@ -31,3 +31,6 @@ Thumbs.db
 
 # Vercel
 .vercel
+
+# Claude Code (AI 도구 설정 — 로컬 전용)
+.claude/

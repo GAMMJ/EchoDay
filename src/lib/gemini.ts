@@ -60,8 +60,6 @@ export const analyzeDay = async (
   const data = await response.json()
   const content = data.candidates?.[0]?.content?.parts?.[0]?.text || ''
 
-  console.log('Gemini raw response:', JSON.stringify(content))
-
   try {
     let raw = content
     if (raw.startsWith('"')) {

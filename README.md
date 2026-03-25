@@ -10,14 +10,14 @@ npm install
 
 # 2. 환경변수 설정
 copy .env.example .env.local
-# .env.local에 Claude API 키 입력
+# .env.local에 Gemini API 키 입력
 
 # 3. 개발 서버
 npm run dev
 # → http://localhost:5173
 ```
 
-> **Claude API 키**: https://console.anthropic.com
+> **Gemini API 키**: https://aistudio.google.com/app/apikey
 
 ---
 
@@ -60,7 +60,7 @@ npm run dev
 npm i -g vercel
 vercel
 # 대시보드 > Settings > Environment Variables 에서
-# VITE_CLAUDE_API_KEY, VITE_POSTHOG_KEY 추가
+# VITE_GEMINI_API_KEY, VITE_POSTHOG_KEY 추가
 ```
 
 ## 📁 구조
@@ -69,7 +69,7 @@ vercel
 src/
 ├── types/index.ts              # 전체 타입 정의
 ├── lib/
-│   ├── claude.ts               # AI 분석 API
+│   ├── gemini.ts               # Gemini AI 분석 API
 │   ├── speech.ts               # Web Speech API
 │   ├── analytics.ts            # PostHog
 │   └── dateUtils.ts            # 날짜 유틸

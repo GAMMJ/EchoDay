@@ -16,6 +16,10 @@
   --border2:  rgba(0,0,0,0.18);
   --border3:  rgba(0,0,0,0.28);
 
+  --radius:  6px;
+  --radius2: 10px;
+  --radius3: 14px;
+
   --accent:      #1a56db;
   --accent2:     #1341b0;
   --accent-glow: rgba(26,86,219,0.12);
