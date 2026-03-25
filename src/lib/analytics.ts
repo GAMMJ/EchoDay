@@ -36,10 +36,6 @@ export const initAnalytics = () => {
       maskInputOptions: { password: true },
     },
 
-    // 개발 환경에서는 PostHog 디버그 모드 켜기
-    loaded: (ph) => {
-      if (import.meta.env.DEV) ph.debug()
-    },
   })
 
   // ─── 전역 에러 자동 캐치 ───────────────────────────────────────
