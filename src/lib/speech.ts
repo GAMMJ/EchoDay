@@ -1,5 +1,34 @@
 export type SpeechStatus = 'idle' | 'listening' | 'processing' | 'error' | 'unsupported'
 
+// SpeechRecognition 전역 타입 선언
+declare global {
+  interface Window {
+    SpeechRecognition: new () => SpeechRecognition
+    webkitSpeechRecognition: new () => SpeechRecognition
+  }
+
+  interface SpeechRecognition extends EventTarget {
+    lang: string
+    continuous: boolean
+    interimResults: boolean
+    maxAlternatives: number
+    onresult: ((e: SpeechRecognitionEvent) => void) | null
+    onend: (() => void) | null
+    onerror: ((e: SpeechRecognitionErrorEvent) => void) | null
+    start(): void
+    stop(): void
+  }
+
+  interface SpeechRecognitionEvent extends Event {
+    resultIndex: number
+    results: SpeechRecognitionResultList
+  }
+
+  interface SpeechRecognitionErrorEvent extends Event {
+    error: string
+  }
+}
+
 export const isSpeechSupported = (): boolean => {
   return 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window
 }
@@ -10,8 +39,7 @@ type SpeechCallback = {
   onError: (err: string) => void
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let recognition: any = null
+let recognition: SpeechRecognition | null = null
 
 export const startListening = (callbacks: SpeechCallback): void => {
   if (!isSpeechSupported()) {
@@ -19,16 +47,15 @@ export const startListening = (callbacks: SpeechCallback): void => {
     return
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
-  recognition = new SR()
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition
+  const rec = new SR()
 
-  recognition.lang = 'ko-KR'
-  recognition.continuous = true
-  recognition.interimResults = true
-  recognition.maxAlternatives = 1
+  rec.lang = 'ko-KR'
+  rec.continuous = true
+  rec.interimResults = true
+  rec.maxAlternatives = 1
 
-  recognition.onresult = (e: SpeechRecognitionEvent) => {
+  rec.onresult = (e: SpeechRecognitionEvent) => {
     let interim = ''
     let final = ''
     for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -40,8 +67,8 @@ export const startListening = (callbacks: SpeechCallback): void => {
     else if (interim) callbacks.onResult(interim, false)
   }
 
-  recognition.onend = () => callbacks.onEnd()
-  recognition.onerror = (e: SpeechRecognitionErrorEvent) => {
+  rec.onend = () => callbacks.onEnd()
+  rec.onerror = (e: SpeechRecognitionErrorEvent) => {
     const messages: Record<string, string> = {
       'no-speech': '음성이 감지되지 않았어요. 다시 시도해주세요.',
       'audio-capture': '마이크를 찾을 수 없어요.',
@@ -51,7 +78,8 @@ export const startListening = (callbacks: SpeechCallback): void => {
     callbacks.onError(messages[e.error] || `음성 인식 오류: ${e.error}`)
   }
 
-  recognition.start()
+  rec.start()
+  recognition = rec
 }
 
 export const stopListening = (): void => {
