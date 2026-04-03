@@ -5,9 +5,13 @@ import { PostHogProvider } from '@posthog/react'
 import './index.css'
 import App from './App'
 import { initAnalytics } from './lib/analytics'
+import { initChannelTalk } from './lib/channelTalk'
 
 // 에러 트래킹 및 PostHog 초기화
 initAnalytics()
+
+// 채널톡 초기화
+initChannelTalk()
 
 const posthogOptions = {
   api_host: import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com',

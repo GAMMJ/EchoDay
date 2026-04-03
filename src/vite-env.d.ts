@@ -4,6 +4,7 @@ interface ImportMetaEnv {
   readonly VITE_GEMINI_API_KEY: string
   readonly VITE_POSTHOG_KEY: string
   readonly VITE_POSTHOG_HOST: string
+  readonly VITE_CHANNEL_TALK_PLUGIN_KEY: string
 }
 
 interface ImportMeta {
@@ -15,4 +16,6 @@ interface Window {
     ? never
     : new () => SpeechRecognition
   webkitSpeechRecognition: new () => SpeechRecognition
+  ChannelIO: ((...args: unknown[]) => void) & { q: unknown[]; c: (args: unknown[]) => void }
+  ChannelIOInitialized: boolean
 }
