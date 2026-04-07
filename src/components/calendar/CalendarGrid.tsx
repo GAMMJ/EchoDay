@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useEntryStore } from '@/store/entryStore'
 import { useShallow } from 'zustand/react/shallow'
@@ -17,26 +17,27 @@ export const CalendarGrid = () => {
   const daysInMonth = getDaysInMonth(year, month)
   const firstDay = getFirstDayOfMonth(year, month)
 
-  const prevMonth = () => {
+  const prevMonth = useCallback(() => {
     if (month === 0) { setYear(y => y - 1); setMonth(11) }
     else setMonth(m => m - 1)
-  }
-  const nextMonth = () => {
+  }, [month])
+
+  const nextMonth = useCallback(() => {
     if (month === 11) { setYear(y => y + 1); setMonth(0) }
     else setMonth(m => m + 1)
-  }
+  }, [month])
 
-  const handleDayClick = (dateStr: string) => {
+  const handleDayClick = useCallback((dateStr: string) => {
     if (isFuture(dateStr)) return
     track('calendar_date_opened', { date: dateStr, hasEntry: !!entries[dateStr] })
     if (entries[dateStr]) nav(`/day/${dateStr}`)
     else nav(`/record/${dateStr}`)
-  }
+  }, [entries, nav])
 
-  const cells: (number | null)[] = [
+  const cells = useMemo<(number | null)[]>(() => [
     ...Array(firstDay).fill(null),
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
-  ]
+  ], [firstDay, daysInMonth])
 
   return (
     <div>
