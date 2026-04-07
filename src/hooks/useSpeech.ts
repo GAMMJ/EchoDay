@@ -11,6 +11,7 @@ export const useSpeech = () => {
   const finalTextRef = useRef('')
 
   const start = useCallback((onFinalUpdate: (text: string) => void) => {
+    finalTextRef.current = ''
     setError('')
     setStatus('listening')
     track('recording_started')
