@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useEntryStore } from '@/store/entryStore'
+import { useShallow } from 'zustand/react/shallow'
 import { getDaysInMonth, getFirstDayOfMonth, toDateStr, isToday, isFuture, formatKorean } from '@/lib/dateUtils'
 import { track } from '@/lib/analytics'
 
@@ -8,7 +9,7 @@ const DAY_LABELS = ['일', '월', '화', '수', '목', '금', '토']
 
 export const CalendarGrid = () => {
   const nav = useNavigate()
-  const { entries } = useEntryStore()
+  const entries = useEntryStore(useShallow(s => s.entries))
   const today = new Date()
   const [year, setYear] = useState(today.getFullYear())
   const [month, setMonth] = useState(today.getMonth())

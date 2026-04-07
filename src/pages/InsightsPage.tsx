@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { useEntryStore } from '@/store/entryStore'
+import { useShallow } from 'zustand/react/shallow'
 import { EmotionBadge } from '@/components/day/EmotionBadge'
 import { track } from '@/lib/analytics'
 import type { EmotionTag } from '@/types'
@@ -17,7 +18,7 @@ const EMOTION_COLORS: Partial<Record<EmotionTag, string>> = {
 
 export const InsightsPage = () => {
   const nav = useNavigate()
-  const { entries } = useEntryStore()
+  const entries = useEntryStore(useShallow(s => s.entries))
 
   const sorted = useMemo(() =>
     Object.values(entries).sort((a, b) => a.date.localeCompare(b.date)),
