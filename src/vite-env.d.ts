@@ -11,11 +11,16 @@ interface ImportMeta {
   readonly env: ImportMetaEnv
 }
 
+type ChannelIOFunction = ((...args: unknown[]) => void) & {
+  q: unknown[]
+  c: (args: unknown[]) => void
+}
+
 interface Window {
   SpeechRecognition: typeof SpeechRecognitionEvent extends never
     ? never
     : new () => SpeechRecognition
   webkitSpeechRecognition: new () => SpeechRecognition
-  ChannelIO: ((...args: unknown[]) => void) & { q: unknown[]; c: (args: unknown[]) => void }
-  ChannelIOInitialized: boolean
+  ChannelIO?: ChannelIOFunction
+  ChannelIOInitialized?: boolean
 }

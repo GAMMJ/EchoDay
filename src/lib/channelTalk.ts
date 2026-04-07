@@ -11,9 +11,12 @@ export function initChannelTalk() {
     return
   }
 
-  const ch = ((...args: unknown[]) => { ch.c(args) }) as typeof window.ChannelIO
-  ch.q = []
-  ch.c = (args) => { ch.q.push(args) }
+  // eslint-disable-next-line prefer-const
+  var ch: ChannelIOFunction
+  ch = Object.assign(
+    (...args: unknown[]) => { ch.c(args) },
+    { q: [] as unknown[], c: (args: unknown[]) => { ch.q.push(args) } }
+  )
   window.ChannelIO = ch
 
   function loadScript() {
