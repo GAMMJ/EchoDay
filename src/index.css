@@ -142,3 +142,6 @@ button { font-family: 'Noto Sans KR', sans-serif; }
 .animate-fadeIn  { animation: fadeIn  0.3s ease forwards; }
 .animate-breath  { animation: breath  2.5s ease-in-out infinite; }
 .animate-slideIn { animation: slideIn 0.3s ease forwards; }
+
+/* ChannelTalk launcher — footer와 겹치지 않도록 위치 조정 */
+#ch-plugin-launcher { bottom: 24px !important; }
