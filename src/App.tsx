@@ -5,7 +5,7 @@ import { Footer } from '@/components/layout/Footer'
 import { Notification } from '@/components/ui/Notification'
 import { CalendarPage } from '@/pages/CalendarPage'
 import { useNotification } from '@/hooks/useNotification'
-import { useTheme } from './hooks/useTheme'
+import { useTheme } from '@/hooks/useTheme'
 
 const RecordPage  = lazy(() => import('@/pages/RecordPage').then(m => ({ default: m.RecordPage })))
 const DayPage     = lazy(() => import('@/pages/DayPage').then(m => ({ default: m.DayPage })))
