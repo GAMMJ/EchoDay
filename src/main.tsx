@@ -16,6 +16,12 @@ initChannelTalk()
 const posthogOptions = {
   api_host: import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com',
   defaults: '2026-01-30',
+  capture_pageview: true,
+  capture_pageleave: true,
+  session_recording: {
+    maskAllInputs: false,
+    maskInputOptions: { password: true },
+  },
 } as const
 
 createRoot(document.getElementById('root')!).render(

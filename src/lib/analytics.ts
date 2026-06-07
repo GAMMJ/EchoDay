@@ -12,34 +12,12 @@ export type TrackEvent =
   | 'manual_text_submitted'
 
 export const initAnalytics = () => {
-  const key  = import.meta.env.VITE_POSTHOG_KEY
-  const host = import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com'
-
-  if (!key) {
+  if (!import.meta.env.VITE_POSTHOG_KEY) {
     console.warn('[Analytics] VITE_POSTHOG_KEY 미설정 — PostHog 비활성화')
     return
   }
 
-  posthog.init(key, {
-    api_host: host,
-
-    // 2026-01-30 이후 권장 기본값 적용 (자동 캡처, 히트맵 등)
-    defaults: '2026-01-30',
-
-    // 페이지 진입/이탈 자동 수집
-    capture_pageview:  true,
-    capture_pageleave: true,
-
-    // 세션 녹화: 비밀번호 필드만 마스킹, 나머지는 그대로 녹화
-    session_recording: {
-      maskAllInputs: false,
-      maskInputOptions: { password: true },
-    },
-
-  })
-
-  // ─── 전역 에러 자동 캐치 ───────────────────────────────────────
-  // JS 런타임 에러 (ex. TypeError, ReferenceError 등)
+  // posthog.init()은 PostHogProvider가 담당 — 여기서는 전역 에러만 등록
   window.addEventListener('error', (e) => {
     posthog.capture('$exception', {
       message:  e.message,
@@ -50,7 +28,6 @@ export const initAnalytics = () => {
     })
   })
 
-  // 처리되지 않은 Promise reject (ex. async 함수 에러)
   window.addEventListener('unhandledrejection', (e) => {
     posthog.capture('$exception', {
       message: String(e.reason?.message ?? e.reason),
