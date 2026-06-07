@@ -39,25 +39,37 @@ export const analyzeDay = async (
   "ribbon": {"color": "#HEX", "reason": "이유 20자 이내", "type": "타입"}
 }`
 
-  const response = await fetch(`${GEMINI_URL}?key=${apiKey}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.7,
-        maxOutputTokens: 3000,
-      },
-    }),
+  const body = JSON.stringify({
+    system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 3000,
+    },
   })
 
-  if (!response.ok) {
-    const err = await response.text()
-    throw new Error(`Gemini API 오류 (${response.status}): ${err}`)
+  let response: Response | null = null
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    response = await fetch(`${GEMINI_URL}?key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+    })
+    if (response.status !== 503) break
+    if (attempt < 3) await new Promise(res => setTimeout(res, attempt * 1500))
   }
 
-  const data = await response.json()
+  if (!response!.ok) {
+    if (response!.status === 503) {
+      throw new Error('AI 서버가 혼잡해요. 잠시 후 다시 시도해 주세요.')
+    }
+    if (response!.status === 429) {
+      throw new Error('요청이 너무 많아요. 잠시 후 다시 시도해 주세요.')
+    }
+    throw new Error(`분석 중 오류가 발생했어요. (${response!.status})`)
+  }
+
+  const data = await response!.json()
   const content = data.candidates?.[0]?.content?.parts?.[0]?.text || ''
 
   try {

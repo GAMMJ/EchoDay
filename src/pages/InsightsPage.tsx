@@ -7,14 +7,6 @@ import { EmotionBadge } from '@/components/day/EmotionBadge'
 import { track } from '@/lib/analytics'
 import type { EmotionTag } from '@/types'
 
-declare var SpeechRecognition: typeof window.SpeechRecognition
-
-const EMOTION_COLORS: Partial<Record<EmotionTag, string>> = {
-  '기쁨': '#f59e0b', '설렘': '#f59e0b',
-  '슬픔': '#60a5fa', '그리움': '#60a5fa',
-  '분노': '#f87171', '불안': '#a78bfa',
-  '평온': '#94a3b8', '피로': '#94a3b8',
-}
 
 export const InsightsPage = () => {
   const nav = useNavigate()

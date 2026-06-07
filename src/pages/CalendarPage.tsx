@@ -1,7 +1,6 @@
 import { CalendarGrid } from '@/components/calendar/CalendarGrid'
 import { useEntryStore } from '@/store/entryStore'
 import { useShallow } from 'zustand/react/shallow'
-import { toDateStr } from '@/lib/dateUtils'
 
 export const CalendarPage = () => {
   const entries = useEntryStore(useShallow(s => s.entries))

@@ -1,13 +1,5 @@
-import type { RelationEntry, RelationChange } from '@/types'
-
-const CHANGE_STYLE: Record<RelationChange, { color: string; icon: string }> = {
-  '긍정':     { color: 'var(--relation)', icon: '↑' },
-  '부정':     { color: 'var(--anger)',    icon: '↓' },
-  '중립':     { color: 'var(--calm)',     icon: '→' },
-  '새로운만남': { color: 'var(--highlight)', icon: '✦' },
-  '갈등':     { color: 'var(--anger)',    icon: '⚡' },
-  '화해':     { color: 'var(--relation)', icon: '♡' },
-}
+import type { RelationEntry } from '@/types'
+import { CHANGE_STYLE } from '@/constants/emotions'
 
 interface Props { relations: RelationEntry[] }
 
