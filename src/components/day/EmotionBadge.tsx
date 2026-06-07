@@ -1,23 +1,5 @@
 import type { EmotionTag } from '@/types'
-
-const EMOTION_COLORS: Record<EmotionTag, string> = {
-  '기쁨':   'var(--joy)',
-  '설렘':   'var(--joy)',
-  '감사':   'var(--relation)',
-  '평온':   'var(--calm)',
-  '슬픔':   'var(--sadness)',
-  '불안':   'var(--anxiety)',
-  '분노':   'var(--anger)',
-  '피로':   'var(--calm)',
-  '복잡함': 'var(--anxiety)',
-  '그리움': 'var(--sadness)',
-}
-
-const EMOTION_EMOJI: Record<EmotionTag, string> = {
-  '기쁨': '😊', '설렘': '✨', '감사': '🙏', '평온': '😌',
-  '슬픔': '😢', '불안': '😰', '분노': '😤', '피로': '😮‍💨',
-  '복잡함': '🌀', '그리움': '💙',
-}
+import { EMOTION_COLORS, EMOTION_EMOJI } from '@/constants/emotions'
 
 interface Props {
   tag: EmotionTag
