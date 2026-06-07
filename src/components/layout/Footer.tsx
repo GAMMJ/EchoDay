@@ -13,7 +13,7 @@ export const Footer = () => {
       marginTop: 'auto',
       borderTop: '1px solid var(--border)',
       background: 'var(--surface)',
-      padding: '2.5rem 2rem 2rem',
+      padding: '2.5rem 2rem 5rem',
     }}>
       <div style={{
         maxWidth: '900px',

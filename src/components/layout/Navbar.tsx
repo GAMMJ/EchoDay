@@ -16,7 +16,7 @@ export const Navbar = ({ onThemeToggle, theme }: NavbarProps) => {
 
   return (
     <nav style={{
-      position: 'sticky', top: 0, zIndex: 50,
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
       height: '60px',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       padding: '0 2rem',

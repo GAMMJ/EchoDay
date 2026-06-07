@@ -26,7 +26,7 @@ export default function App() {
 
       <div style={{ position: 'relative', zIndex: 1, flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Navbar onThemeToggle={toggle} theme={theme} />
-        <main style={{ flex: 1 }}>
+        <main style={{ flex: 1, paddingTop: '60px' }}>
           <Suspense fallback={null}>
             <Routes>
               <Route path="/"             element={<CalendarPage />} />
